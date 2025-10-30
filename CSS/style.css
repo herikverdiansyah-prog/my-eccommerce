@@ -1,0 +1,634 @@
+/* Aturan Dasar */
+
+/* Aturan Reset Universal */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    /* Membuat desain layout lebih mudah dan akurat */
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #F8F8F4;
+}
+
+/* --- HEADER / NAVIGATION --- */
+.main-header {
+    background-color: #ffffff;
+    padding: 15px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.logo img {
+    width: 50px;
+    border-radius: 50%;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.main-nav a,
+.user-actions a {
+    text-decoration: none;
+    color: #555;
+    margin-left: 20px;
+    font-size: 16px;
+}
+
+.main-nav a:hover,
+.user-actions a:hover {
+    color: #6B8E6B;
+    /* Aksen hijau saat hover */
+}
+
+/* --- HERO SECTION DENGAN CAROUSEL --- */
+.hero-section {
+    /* Batas agar carousel tidak terlalu lebar */
+    max-width: 1200px;
+    margin: 40px auto;
+    height: 450px;
+    /* Tinggi carousel */
+    overflow: hidden;
+    border-radius: 10px;
+    /* Penting: Menyembunyikan slide yang berlebihan */
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.carousel-container {
+    display: flex;
+    height: 100%;
+
+    /* CSS Scroll Snap: Kunci guliran pada setiap slide */
+    overflow-x: scroll;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+
+    /* Sembunyikan scrollbar */
+    scrollbar-width: none;
+}
+
+.carousel-container::-webkit-scrollbar {
+    display: none;
+}
+
+.slide {
+    /* Setiap slide mengambil 100% lebar kontainer hero */
+    flex: 0 0 100%;
+    height: 100%;
+    scroll-snap-align: start;
+
+    /* Styling Konten Slide */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: #3daa41;
+}
+
+/* Warna Latar Belakang Slide - Palet Matcha */
+.slide-1 {
+    background-color: #6B8E6B;
+    background-image: url('../img/gambar-carousel-1.png');
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+}
+
+/* Hijau Matcha Sedang */
+.slide-2 {
+    background-color: #4A6B4B;
+    background-image: url('../img/gambar-carousel-2.png');
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+}
+
+/* Hijau Matcha Gelap */
+.slide-3 {
+    background-color: #9EC09E;
+    background-image: url('../img/gambar-carousel-3.png');
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+}
+
+/* Hijau Matcha Terang */
+
+.slide h1 {
+    font-size: 40px;
+    margin-bottom: 10px;
+}
+
+.slide p {
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+
+.cta-button {
+    text-decoration: none;
+    background-color: #D3B78F;
+    /* Warna krem/emas lembut sebagai CTA */
+    color: #4A6B4B;
+    /* Teks hijau matcha gelap pada tombol CTA */
+    padding: 12px 30px;
+    /* Padding sedikit lebih besar */
+    border-radius: 50px;
+    /* Bentuk pil untuk tombol */
+    font-weight: bold;
+    font-size: 18px;
+    transition: all 0.3s ease;
+    border: 2px solid #D3B78F;
+    /* Border senada */
+}
+
+.cta-button:hover {
+    background-color: #4A6B4B;
+    /* Balik warna saat hover */
+    color: white;
+    border-color: #4A6B4B;
+    transform: translateY(-2px);
+    /* Efek sedikit terangkat */
+}
+
+/* --- MAIN CONTENT / PRODUK judul --- */
+.main-content {
+    max-width: 1200px;
+    margin: 80px auto;
+    padding: 0 20px;
+    text-align: center;
+}
+
+.judul {
+    text-align: center;
+    color: #4A6B4B;
+    margin-bottom: 40px;
+    position: relative;
+}
+
+.judul::after {
+    /* Garis bawah dekoratif */
+    content: '';
+    display: block;
+    width: 60px;
+    height: 3px;
+    background-color: #D3B78F;
+    /* Garis warna krem */
+    margin: 15px auto 0;
+    border-radius: 2px;
+}
+
+.product-grid {
+    display: flex;
+    gap: 30px;
+    /* Jarak antar kartu produk */
+    justify-content: center;
+    flex-wrap: wrap;
+    /* Mengatur kartu jika layar kecil */
+}
+
+.product-card {
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    width: 300px;
+    /* Lebar kartu produk */
+    text-align: center;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    /* Efek sedikit terangkat saat hover */
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+}
+
+/* image card 1 */
+.product-image-1 {
+    background-image: url(../img/pure-matcha.jpeg);
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    /* Latar belakang placeholder gambar abu-abu kehijauan */
+    height: 220px;
+    /* Tinggi gambar lebih besar */
+    margin-bottom: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #9EC09E;
+    /* Warna teks placeholder hijau muda */
+    font-weight: bold;
+    border-radius: 8px;
+    /* Sudut membulat untuk gambar */
+}
+
+/* image card 2 */
+.product-image-2 {
+    background-image: url(../img/minuman-matcha.png);
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    /* Latar belakang placeholder gambar abu-abu kehijauan */
+    height: 220px;
+    /* Tinggi gambar lebih besar */
+    margin-bottom: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #9EC09E;
+    /* Warna teks placeholder hijau muda */
+    font-weight: bold;
+    border-radius: 8px;
+    /* Sudut membulat untuk gambar */
+}
+
+/* image card 3 */
+.product-image-3 {
+    background-image: url(../img/cake-roll-matcha.jpeg);
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    /* Latar belakang placeholder gambar abu-abu kehijauan */
+    height: 220px;
+    /* Tinggi gambar lebih besar */
+    margin-bottom: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #9EC09E;
+    /* Warna teks placeholder hijau muda */
+    font-weight: bold;
+    border-radius: 8px;
+    /* Sudut membulat untuk gambar */
+}
+
+.product-card h3 {
+    font-size: 22px;
+    color: #4A6B4B;
+    /* Judul produk hijau gelap */
+    margin-bottom: 8px;
+}
+
+.price {
+    color: #D3B78F;
+    /* Harga dengan warna krem/emas */
+    font-size: 24px;
+    font-weight: bold;
+    margin: 10px 0 20px;
+}
+
+.product-card button {
+    background-color: #6B8E6B;
+    /* Tombol beli dengan hijau matcha sedang */
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 50px;
+    /* Bentuk pil */
+    cursor: pointer;
+    width: 80%;
+    /* Lebar tombol */
+    font-size: 16px;
+    font-weight: bold;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.product-card button:hover {
+    background-color: #4A6B4B;
+    /* Hijau matcha gelap saat hover */
+    transform: translateY(-2px);
+}
+
+/* ---PRODUK BARU--- */
+
+/* --- Tambahan CSS Baru untuk Tata Letak ASIDE --- */
+
+/* 1. Kontainer untuk Sidebar & Grid */
+.content-wrapper {
+    display: flex;
+    justify-content: space-between;
+    /* Untuk jarak antara sidebar dan grid */
+    align-items: flex-start;
+    /* Memulai dari atas */
+    gap: 30px;
+    /* Jarak antara sidebar dan produk */
+}
+
+/* 2. Styling Sidebar (ASIDE) */
+.product-sidebar {
+    /* Lebar Sidebar: Sekitar 20-25% dari area main-content */
+    width: 280px;
+    flex-shrink: 0;
+    /* Penting: mencegah sidebar menciut */
+    background-color: #FFFFFF;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    border: 1px solid #E6E8E6;
+    /* Garis tepi halus */
+}
+
+.product-sidebar h3 {
+    color: #4A6B4B;
+    /* Hijau gelap */
+    margin-top: 0;
+    margin-bottom: 25px;
+    font-size: 20px;
+    border-bottom: 2px solid #E6E8E6;
+    padding-bottom: 10px;
+}
+
+.product-sidebar h4 {
+    color: #555;
+    font-size: 16px;
+    margin-top: 20px;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+.filter-group {
+    margin-bottom: 20px;
+}
+
+/* Styling Link Kategori */
+.filter-group a {
+    display: block;
+    text-decoration: none;
+    color: #6B8E6B;
+    /* Hijau sedang */
+    padding: 5px 0;
+    font-size: 15px;
+    transition: color 0.2s;
+}
+
+.filter-group a:hover {
+    color: #4A6B4B;
+    /* Hijau gelap saat hover */
+    font-weight: bold;
+}
+
+/* Styling Tombol Filter */
+.apply-filter-btn {
+    background-color: #D3B78F;
+    /* Warna krem/emas */
+    color: #4A6B4B;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    width: 100%;
+    cursor: pointer;
+    font-weight: bold;
+    margin-top: 15px;
+    transition: background-color 0.3s;
+}
+
+.apply-filter-btn:hover {
+    background-color: #6B8E6B;
+    color: white;
+}
+
+/* 3. Mengatur Ulang Lebar Product Grid */
+.product-grid {
+    /* Mengambil sisa ruang yang tersedia */
+    flex-grow: 1;
+    /* Penting: Mengubah justify-content agar produk rata kiri di area grid */
+    justify-content: flex-start;
+
+    /* Mengubah lebar kartu agar muat 3 kartu (jika memungkinkan) 
+       atau tetap 300px jika Anda ingin lebih besar
+    */
+    width: auto;
+}
+
+/* STYLING UNTUK GAMBAR PRODUK BARU */
+.product-grid img {
+    width: 250px;
+    border-radius: 10px;
+}
+
+/* Perubahan kecil pada tata letak .main-content agar h2 di tengah */
+.main-content h2 {
+    /* Posisikan kembali judul di tengah penuh, di atas sidebar dan grid */
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+/* --- CONTACT SECTION --- */
+.contact-section {
+    max-width: 1200px;
+    margin: 80px auto;
+    /* Jarak atas/bawah yang baik */
+    padding: 0 20px;
+    text-align: center;
+    /* Memastikan semua konten utama di section ini berada di tengah */
+}
+
+.section-title-contact {
+    /* Gaya konsisten dengan judul Produk Unggulan */
+    color: #4A6B4B;
+    /* Hijau gelap */
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+.section-title-contact::after {
+    /* Garis bawah dekoratif (krem/emas) */
+    content: '';
+    display: block;
+    width: 60px;
+    height: 3px;
+    background-color: #D3B78F;
+    margin: 15px auto 0;
+    border-radius: 2px;
+}
+
+.contact-description {
+    font-size: 18px;
+    color: #555;
+    margin-bottom: 40px;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.contact-info-grid {
+    display: flex;
+    justify-content: space-around;
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.contact-item {
+    flex: 1;
+    padding: 20px;
+    background-color: #FFFFFF;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    text-align: center;
+}
+
+.contact-title {
+    color: #6B8E6B;
+    /* Hijau sedang */
+    font-size: 18px;
+    margin-top: 0;
+    margin-bottom: 10px;
+}
+
+.contact-item p {
+    color: #333;
+    margin: 5px 0;
+}
+
+
+/* --- FOOTER --- */
+.main-footer {
+    background-color: #4A6B4B;
+    /* Footer dengan hijau matcha gelap */
+    color: #E6E8E6;
+    /* Teks footer abu-abu kehijauan */
+    text-align: center;
+    padding: 30px 5%;
+    /* Padding lebih besar */
+    margin-top: 80px;
+    /* Margin lebih besar */
+    font-size: 15px;
+}
+
+.footer-links a {
+    color: #D3B78F;
+    /* Link footer warna krem/emas */
+    text-decoration: none;
+    margin: 0 10px;
+    transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+    color: #FFFFFF;
+    /* Putih saat hover */
+}
+
+/* --- CSS untuk Ikon Burger --- */
+.burger-icon {
+    display: none;
+    /* Sembunyikan secara default (di layar besar) */
+    background: none;
+    border: none;
+    font-size: 30px;
+    color: #4A6B4B;
+    /* Warna hijau matcha gelap */
+    cursor: pointer;
+    padding: 0;
+}
+
+/* --- Media Query untuk Layar Kecil (Max-width 768px) --- */
+@media (max-width: 768px) {
+
+    .main-header {
+        /* Memastikan logo dan burger berada di ujung */
+        /* Mengubah navigasi agar semua elemen utama sejajar dan rapi */
+        justify-content: space-between;
+    }
+
+    /* 1. Tampilkan Ikon Burger */
+    .burger-icon {
+        display: block;
+    }
+
+    /* 2. Sembunyikan Navigasi Utama */
+    .main-nav {
+        /* Ubah tata letak navbar menjadi vertikal (menu tersembunyi) */
+        display: none;
+        position: absolute;
+        top: 60px;
+        /* Posisi di bawah header */
+        left: 0;
+        width: 100%;
+        background-color: #f4f4f4;
+        /* Latar belakang menu */
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        z-index: 10;
+        padding: 10px 0;
+    }
+
+    /* 3. Tampilkan Tautan Navigasi Vertikal */
+    .main-nav a {
+        display: block;
+        /* Menjadikan tautan mengisi lebar penuh */
+        margin: 0;
+        /* Hapus margin horizontal lama */
+        padding: 10px 5%;
+        border-bottom: 1px solid #eee;
+        text-align: left;
+    }
+
+    /* 4. Tampilkan Navigasi Saat Kelas 'active' Ditambahkan oleh JS */
+    .main-nav.active {
+        display: block;
+    }
+
+    /* 5. Sembunyikan User Actions (misal: 'Cari' dan 'Keranjang') 
+          dari header agar lebih sederhana pada mobile */
+    .user-actions {
+        display: none;
+    }
+
+    /* Opsi: Memastikan header tetap di atas */
+    .main-header {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+    }
+
+    /* 1. Atur Ulang Tata Letak Kontainer Utama */
+    .content-wrapper {
+        /* Mengubah arah dari berdampingan (row) menjadi bertumpuk (column) */
+        flex-direction: column;
+        /* Tambahkan jarak vertikal antara sidebar dan grid */
+        gap: 40px;
+    }
+
+    /* 2. Atur Ulang Sidebar */
+    .product-sidebar {
+        /* Memastikan sidebar mengambil lebar penuh saat bertumpuk */
+        width: 100%;
+        /* Hapus margin auto jika ada, karena display: block sudah cukup */
+        margin: 0;
+        padding: 15px;
+        /* Padding sedikit disesuaikan */
+        box-sizing: border-box;
+    }
+
+    /* 3. Atur Ulang Product Grid */
+    .product-grid {
+        /* Memastikan grid mengambil lebar penuh */
+        width: 100%;
+
+        /* Mengubah tata letak agar kartu produk muat dua per baris */
+        /* Flexbox akan menyesuaikan, tetapi kita setel ulang untuk mobile */
+        justify-content: space-around;
+        /* Agar kartu produk terdistribusi merata */
+    }
+
+    /* Opsional: Membuat kartu produk muat dua di layar kecil */
+    .product-card {
+        /* Hitungan: 100% - 20px gap / 2 = sekitar 45% */
+        width: 45%;
+        /* Pastikan product-grid di atas memiliki flex-wrap: wrap; */
+    }
+
+    /* Pastikan gambar di card tetap mengisi lebar */
+    .product-grid img {
+        width: 100%;
+        height: auto;
+    }
+}

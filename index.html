@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toko Online Sederhana</title>
+    <link rel="stylesheet" href="CSS/style.css">
+</head>
+
+<body>
+
+    <!-- <header class="main-header" id="beranda">
+        <div class="logo">
+            <img src="img/logo matcha.jpeg" alt="logo">
+        </div>
+        <nav class="main-nav">
+            <a href="#beranda">Beranda</a>
+            <a href="#unggulan">Unggulan</a>
+            <a href="#produk-terbaru">Produk Terbaru</a>
+            <a href="#about">Tentang Kami</a>
+        </nav>
+        <div class="user-actions">
+            <a href="#">Cari</a>
+            <a href="#">Keranjang (0)</a>
+        </div>
+    </header> -->
+
+    <header class="main-header">
+        <div class="logo">
+            <img src="img/logo matcha.jpeg" alt="">
+        </div>
+        <nav class="main-nav" id="main-nav"> <a href="#beranda">Beranda</a>
+            <a href="#unggulan">Unggulan</a>
+            <a href="#produk-terbaru">Produk Terbaru</a>
+            <a href="#about">Tentang Kami</a>
+        </nav>
+        <div class="user-actions">
+            <a href="#">Cari</a>
+            <a href="#">Keranjang (0)</a>
+        </div>
+
+        <button class="burger-icon" aria-label="Toggle navigation">
+            &#9776; </button>
+    </header>
+
+    <section class="hero-section">
+        <div class="carousel-container">
+            <div class="slide slide-1">
+                <h1>Diskon Besar 50%!</h1>
+                <p>Belanja sekarang dan nikmati penawaran terbaik.</p>
+                <a href="#" class="cta-button">Belanja Sekarang</a>
+            </div>
+            <div class="slide slide-2">
+                <h1>Produk Terbaru Kami</h1>
+                <p>Lihat koleksi musim dingin yang baru tiba.</p>
+                <a href="#" class="cta-button">Lihat Koleksi</a>
+            </div>
+            <div class="slide slide-3">
+                <h1>Gratis Ongkir!</h1>
+                <p>Untuk setiap pembelian di atas Rp 200.000.</p>
+                <a href="#" class="cta-button">Cek Promonya</a>
+            </div>
+        </div>
+    </section>
+
+    <h2 class="judul" id="unggulan">🔥 Produk Unggulan</h2>
+    <main class="main-content">
+        <div class="product-grid">
+            <div class="product-card">
+                <div class="product-image-1"></div>
+                <h3>Pure Matcha Powder</h3>
+                <p class="price">Rp 150.000</p>
+                <button>Beli Sekarang</button>
+            </div>
+            <div class="product-card">
+                <div class="product-image-2"></div>
+                <h3>Ice Matcha</h3>
+                <p class="price">Rp 20.000</p>
+                <button>Beli Sekarang</button>
+            </div>
+            <div class="product-card">
+                <div class="product-image-3"></div>
+                <h3>Cake Roll Matcha</h3>
+                <p class="price">Rp 99.000</p>
+                <button>Beli Sekarang</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- BAGIAN PRODUK TERBARU -->
+    <h2 class="judul" id="produk-terbaru">🆕 Produk Terbaru Kami</h2>
+    <div class="main-content">
+
+        <div class="content-wrapper">
+
+            <aside class="product-sidebar">
+                <h3>Filter Produk</h3>
+
+                <div class="filter-group">
+                    <h4>Kategori</h4>
+                    <a href="#">Bubuk</a>
+                    <a href="#">Minuman</a>
+                    <a href="#">Dessert</a>
+                    <a href="#">Peralatan</a>
+                </div>
+
+                <div class="filter-group">
+                    <h4>Harga</h4>
+                    <input type="range" min="0" max="500000" value="500000">
+                    <p>Maks. Rp 500.000</p>
+                </div>
+
+                <button class="apply-filter-btn">Terapkan Filter</button>
+            </aside>
+
+            <div class="product-grid">
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="img/coklat matcha.jpg" alt="coklat matcha">
+                    </div>
+                    <h3>Cokelat Matcha</h3>
+                    <p class="price">Rp 35.000</p>
+                    <button>Beli Sekarang</button>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="img/kue-kering-matcha.jpg" alt="kue-kering-matcha">
+                    </div>
+                    <h3>Kue Kering</h3>
+                    <p class="price">Rp 45.000</p>
+                    <button>Beli Sekarang</button>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="img/sendok-chashaku.jpeg" alt="sendok-chashaku">
+                    </div>
+                    <h3>Sendok Bambu</h3>
+                    <p class="price">Rp 20.000</p>
+                    <button>Beli Sekarang</button>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="img/wadah-kedap.jpeg" alt="wadah-kedap">
+                    </div>
+                    <h3>Wadah Kedap</h3>
+                    <p class="price">Rp 55.000</p>
+                    <button>Beli Sekarang</button>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="img/sikat-chasen.jpg" alt="sikat-chasen">
+                    </div>
+                    <h3>Sikat Chasen</h3>
+                    <p class="price">Rp 15.000</p>
+                    <button>Beli Sekarang</button>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="img/tea-towel.jpg" alt="tea-towel">
+                    </div>
+                    <h3>Tea Towel</h3>
+                    <p class="price">Rp 10.000</p>
+                    <button>Beli Sekarang</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- BAGIAN CONTACT -->
+    <section class="contact-section" id="about">
+        <h2 class="section-title-contact">Hubungi Kami</h2>
+        <p class="contact-description">
+            Kami senang mendengar dari Anda! Silakan hubungi tim kami untuk pertanyaan, pesanan kustom, atau kerjasama.
+        </p>
+
+        <div class="contact-info-grid">
+            <div class="contact-item">
+                <h4 class="contact-title">Alamat Toko</h4>
+                <p>Jalan Teh Hijau No. 123, Kota Matcha, 12345</p>
+            </div>
+            <div class="contact-item">
+                <h4 class="contact-title">Telepon & Email</h4>
+                <p>+62 812-3456-7890</p>
+                <p>info@tokomatcha.com</p>
+            </div>
+            <div class="contact-item">
+                <h4 class="contact-title">Jam Operasional</h4>
+                <p>Senin - Jumat: 09.00 - 17.00 WIB</p>
+                <p>Sabtu: 09.00 - 14.00 WIB</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="main-footer">
+        <p>&copy; 2025 TokoKu Sederhana. Hak Cipta Dilindungi.</p>
+        <div class="footer-links">
+            <a href="#">Kebijakan Privasi</a> | <a href="#">Kontak</a>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const burgerIcon = document.querySelector('.burger-icon');
+            const mainNav = document.getElementById('main-nav');
+
+            burgerIcon.addEventListener('click', function () {
+                // Menambahkan atau menghapus kelas 'active' pada navbar
+                mainNav.classList.toggle('active');
+            });
+        });
+    </script>
+
+</body>
+
+</html>
